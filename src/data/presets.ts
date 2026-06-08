@@ -1,0 +1,68 @@
+import type { Preset } from "../types";
+
+export const presets: Preset[] = [
+  {
+    id: "modern-saas",
+    name: "Modern SaaS",
+    family: "Product",
+    description: "Clear whites, confident contrast, crisp product surfaces.",
+    tint: "oklch(72% 0.14 198)",
+    adjustments: { exposure: 12, contrast: 8, saturation: -8, temperature: -4, vibrance: 6 },
+  },
+  {
+    id: "premium-product",
+    name: "Premium Product",
+    family: "Product",
+    description: "Polished detail with quiet depth and restrained color.",
+    tint: "oklch(76% 0.1 282)",
+    adjustments: { exposure: 18, contrast: 14, saturation: -12, temperature: 0, vibrance: 4 },
+  },
+  {
+    id: "clean-editorial",
+    name: "Clean Editorial",
+    family: "Editorial",
+    description: "Soft shadows, balanced tones, print-like calm.",
+    tint: "oklch(80% 0.08 120)",
+    adjustments: { exposure: 6, contrast: 18, saturation: -18, temperature: -6, vibrance: -4 },
+  },
+  {
+    id: "luxury-editorial",
+    name: "Luxury Editorial",
+    family: "Editorial",
+    description: "Deeper blacks, warmer highlights, premium restraint.",
+    tint: "oklch(78% 0.11 58)",
+    adjustments: { exposure: -4, contrast: 22, saturation: -20, temperature: 8, vibrance: -8 },
+  },
+  {
+    id: "warm-lifestyle",
+    name: "Warm Lifestyle",
+    family: "Lifestyle",
+    description: "Friendly warmth for people, spaces, and soft daylight.",
+    tint: "oklch(81% 0.12 72)",
+    adjustments: { exposure: 8, contrast: 6, saturation: 10, temperature: 18, vibrance: 14 },
+  },
+  {
+    id: "travel-story",
+    name: "Travel Story",
+    family: "Lifestyle",
+    description: "Open shadows, scenic color, and a little sun.",
+    tint: "oklch(76% 0.13 152)",
+    adjustments: { exposure: 10, contrast: 12, saturation: 18, temperature: 10, vibrance: 18 },
+  },
+  {
+    id: "kodak-gold",
+    name: "Kodak Gold",
+    family: "Film",
+    description: "Golden mids, softer contrast, familiar film warmth.",
+    tint: "oklch(79% 0.13 84)",
+    adjustments: { exposure: 4, contrast: 10, saturation: 16, temperature: 20, vibrance: 10 },
+  },
+  {
+    id: "portra",
+    name: "Portra",
+    family: "Film",
+    description: "Creamy highlights, gentle skin tones, refined color.",
+    tint: "oklch(82% 0.08 42)",
+    adjustments: { exposure: 8, contrast: -4, saturation: -6, temperature: 12, vibrance: 8 },
+  },
+];
