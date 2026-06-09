@@ -20,17 +20,18 @@ export function DeveloperMode() {
   const selectedPreset = presets.find((preset) => preset.id === selectedPresetId);
   const activePreset = previewPreset ?? selectedPreset;
   const activeAdjustments = activePreset?.adjustments ?? adjustments;
-  const presetLabel = activePreset ? activePreset.name : "Original";
-  const mode = previewPreset ? "Hover preview" : selectedPreset ? "Applied" : "Base";
+  const activePresetLabel = activePreset ? activePreset.name : "Original";
+  const hoveredPresetLabel = previewPreset?.name ?? "None";
+  const imageSource = previewPreset ? "Hovered preview" : selectedPreset ? "Applied preset" : "Original image";
 
   return (
     <section className="mt-2 rounded-[18px] border border-white/[0.08] bg-white/[0.045] p-2 backdrop-blur-2xl">
       <div className="mb-1 flex items-center justify-between">
         <span className="text-[11px] font-semibold tracking-[0.04em] text-grade-dim">
-          Grading Validation
+          Preset Debug Panel
         </span>
         <span className="rounded-full border border-white/[0.1] bg-white/[0.045] px-2 py-0.5 text-[10.5px] text-grade-mist">
-          {mode}
+          {imageSource}
         </span>
       </div>
       <div className="mb-1 grid grid-cols-3 gap-1">
@@ -53,9 +54,19 @@ export function DeveloperMode() {
           );
         })}
       </div>
-      <div className="mb-1 flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.035] px-2.5 py-1">
-        <span className="text-[11px] text-grade-dim">Current Preset</span>
-        <span className="text-[12px] font-semibold text-grade-mist">{presetLabel}</span>
+      <div className="mb-1 grid grid-cols-2 gap-1">
+        <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] px-2 py-1">
+          <span className="block text-[10.5px] text-grade-dim">Active preset</span>
+          <span className="block truncate text-[12px] font-semibold text-grade-mist">{activePresetLabel}</span>
+        </div>
+        <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] px-2 py-1">
+          <span className="block text-[10.5px] text-grade-dim">Hovered preset</span>
+          <span className="block truncate text-[12px] font-semibold text-grade-mist">{hoveredPresetLabel}</span>
+        </div>
+      </div>
+      <div className="mb-1 flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.03] px-2 py-1">
+        <span className="text-[10.5px] text-grade-dim">Current image using</span>
+        <span className="text-[12px] font-semibold text-grade-mist">{imageSource}</span>
       </div>
       <div className="grid grid-cols-2 gap-1">
         {rows.map((row) => (

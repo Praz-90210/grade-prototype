@@ -13,7 +13,7 @@ export const sampleImages: SampleImage[] = [
   },
   {
     id: "travel",
-    name: "Travel",
+    name: "Travel / nature",
     url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82",
   },
 ];
